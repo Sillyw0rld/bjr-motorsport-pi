@@ -1,0 +1,325 @@
+{
+ "schemaVersion": 1,
+ "stocks": {
+  "arrow_awd_2_0/front": {
+   "compound": "sport",
+   "widthMM": 255.0
+  },
+  "arrow_awd_2_0/rear": {
+   "compound": "sport",
+   "widthMM": 285.0
+  },
+  "estrogene__desse_le_man/front": {
+   "compound": "semi_slick",
+   "widthMM": 265.0
+  },
+  "estrogene__desse_le_man/rear": {
+   "compound": "semi_slick",
+   "widthMM": 345.0
+  },
+  "estrogene_desse_ss/front": {
+   "compound": "semi_slick",
+   "widthMM": 265.0
+  },
+  "estrogene_desse_ss/rear": {
+   "compound": "semi_slick",
+   "widthMM": 345.0
+  },
+  "hawk_3000gt/front": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "hawk_3000gt/rear": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "hawk_911_turbo/front": {
+   "compound": "race_soft",
+   "widthMM": 240.0
+  },
+  "hawk_911_turbo/rear": {
+   "compound": "race_soft",
+   "widthMM": 295.0
+  },
+  "hawk_911b/front": {
+   "compound": "sport",
+   "widthMM": 205.0
+  },
+  "hawk_911b/rear": {
+   "compound": "sport",
+   "widthMM": 255.0
+  },
+  "hawk_bavaria_h3/front": {
+   "compound": "semi_slick",
+   "widthMM": 275.0
+  },
+  "hawk_bavaria_h3/rear": {
+   "compound": "semi_slick",
+   "widthMM": 355.0
+  },
+  "hawk_clone_origin_type_b/front": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "hawk_clone_origin_type_b/rear": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "hawk_fm5/front": {
+   "compound": "sport",
+   "widthMM": 245.0
+  },
+  "hawk_fm5/rear": {
+   "compound": "sport",
+   "widthMM": 300.0
+  },
+  "hawk_fm5_v1_1/front": {
+   "compound": "sport",
+   "widthMM": 245.0
+  },
+  "hawk_fm5_v1_1/rear": {
+   "compound": "sport",
+   "widthMM": 300.0
+  },
+  "hawk_focal_rs/front": {
+   "compound": "race_soft",
+   "widthMM": 235.0
+  },
+  "hawk_focal_rs/rear": {
+   "compound": "race_soft",
+   "widthMM": 235.0
+  },
+  "hawk_origin_type_s/front": {
+   "compound": "standard",
+   "widthMM": 185.0
+  },
+  "hawk_origin_type_s/rear": {
+   "compound": "standard",
+   "widthMM": 185.0
+  },
+  "hawk_satanas_svr/front": {
+   "compound": "race_soft",
+   "widthMM": 285.0
+  },
+  "hawk_satanas_svr/rear": {
+   "compound": "race_soft",
+   "widthMM": 325.0
+  },
+  "hawk_trackeater_ssr/front": {
+   "compound": "race_soft",
+   "widthMM": 335.0
+  },
+  "hawk_trackeater_ssr/rear": {
+   "compound": "race_soft",
+   "widthMM": 395.0
+  },
+  "hawk_trackeater_ssr_1000/front": {
+   "compound": "race_soft",
+   "widthMM": 370.0
+  },
+  "hawk_trackeater_ssr_1000/rear": {
+   "compound": "race_soft",
+   "widthMM": 395.0
+  },
+  "hawk_troglodyte_2000r/front": {
+   "compound": "race_soft",
+   "widthMM": 205.0
+  },
+  "hawk_troglodyte_2000r/rear": {
+   "compound": "race_soft",
+   "widthMM": 225.0
+  },
+  "hawk_twenty_two_rt/front": {
+   "compound": "semi_slick",
+   "widthMM": 275.0
+  },
+  "hawk_twenty_two_rt/rear": {
+   "compound": "semi_slick",
+   "widthMM": 295.0
+  },
+  "hawk_twenty_two_rt_sport/front": {
+   "compound": "semi_slick",
+   "widthMM": 275.0
+  },
+  "hawk_twenty_two_rt_sport/rear": {
+   "compound": "semi_slick",
+   "widthMM": 295.0
+  },
+  "hawk_velocitta_gt_r/front": {
+   "compound": "race_medium",
+   "widthMM": 285.0
+  },
+  "hawk_velocitta_gt_r/rear": {
+   "compound": "race_medium",
+   "widthMM": 355.0
+  },
+  "hawk_vipere_s/front": {
+   "compound": "semi_slick",
+   "widthMM": 240.0
+  },
+  "hawk_vipere_s/rear": {
+   "compound": "semi_slick",
+   "widthMM": 275.0
+  },
+  "hawk_viviv_si/front": {
+   "compound": "sport",
+   "widthMM": 205.0
+  },
+  "hawk_viviv_si/rear": {
+   "compound": "sport",
+   "widthMM": 205.0
+  },
+  "hawkgascrisiscorvette/front": {
+   "compound": "race_soft",
+   "widthMM": 210.0
+  },
+  "hawkgascrisiscorvette/rear": {
+   "compound": "race_soft",
+   "widthMM": 235.0
+  },
+  "hawkorigin_type_b/front": {
+   "compound": "standard",
+   "widthMM": 185.0
+  },
+  "hawkorigin_type_b/rear": {
+   "compound": "standard",
+   "widthMM": 185.0
+  },
+  "lapin_1/front": {
+   "compound": "sport",
+   "widthMM": 215.0
+  },
+  "lapin_1/rear": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "laser__tamera/front": {
+   "compound": "race_soft",
+   "widthMM": 275.0
+  },
+  "laser__tamera/rear": {
+   "compound": "race_soft",
+   "widthMM": 395.0
+  },
+  "laser__tamere/front": {
+   "compound": "race_soft",
+   "widthMM": 275.0
+  },
+  "laser__tamere/rear": {
+   "compound": "race_soft",
+   "widthMM": 395.0
+  },
+  "mascara_gt/front": {
+   "compound": "race_medium",
+   "widthMM": 185.0
+  },
+  "mascara_gt/rear": {
+   "compound": "race_medium",
+   "widthMM": 225.0
+  },
+  "miota_r_topspeed/front": {
+   "compound": "race_medium",
+   "widthMM": 215.0
+  },
+  "miota_r_topspeed/rear": {
+   "compound": "race_medium",
+   "widthMM": 255.0
+  },
+  "neonna_gt/front": {
+   "compound": "sport",
+   "widthMM": 205.0
+  },
+  "neonna_gt/rear": {
+   "compound": "sport",
+   "widthMM": 205.0
+  },
+  "old__mistique_c/front": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "old__mistique_c/rear": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "olympia_power_wagon_b/front": {
+   "compound": "semi_slick",
+   "widthMM": 245.0
+  },
+  "olympia_power_wagon_b/rear": {
+   "compound": "semi_slick",
+   "widthMM": 315.0
+  },
+  "ongra_del_shit/front": {
+   "compound": "sport",
+   "widthMM": 195.0
+  },
+  "ongra_del_shit/rear": {
+   "compound": "sport",
+   "widthMM": 235.0
+  },
+  "pentera__deseria/front": {
+   "compound": "race_medium",
+   "widthMM": 255.0
+  },
+  "pentera__deseria/rear": {
+   "compound": "race_medium",
+   "widthMM": 355.0
+  },
+  "pentera__deseria_b/front": {
+   "compound": "race_medium",
+   "widthMM": 255.0
+  },
+  "pentera__deseria_b/rear": {
+   "compound": "race_medium",
+   "widthMM": 355.0
+  },
+  "pentera__deseria_c/front": {
+   "compound": "race_medium",
+   "widthMM": 255.0
+  },
+  "pentera__deseria_c/rear": {
+   "compound": "race_medium",
+   "widthMM": 355.0
+  },
+  "penteratta__deseria/front": {
+   "compound": "race_medium",
+   "widthMM": 245.0
+  },
+  "penteratta__deseria/rear": {
+   "compound": "race_medium",
+   "widthMM": 295.0
+  },
+  "penteratta__deseria_b/front": {
+   "compound": "race_medium",
+   "widthMM": 255.0
+  },
+  "penteratta__deseria_b/rear": {
+   "compound": "race_medium",
+   "widthMM": 335.0
+  },
+  "penteratta__diablo/front": {
+   "compound": "race_medium",
+   "widthMM": 255.0
+  },
+  "penteratta__diablo/rear": {
+   "compound": "race_medium",
+   "widthMM": 335.0
+  },
+  "tatu_aa/front": {
+   "compound": "standard",
+   "widthMM": 185.0
+  },
+  "tatu_aa/rear": {
+   "compound": "standard",
+   "widthMM": 185.0
+  },
+  "temerario__super_gt_b/front": {
+   "compound": "race_medium",
+   "widthMM": 265.0
+  },
+  "temerario__super_gt_b/rear": {
+   "compound": "race_medium",
+   "widthMM": 385.0
+  }
+ }
+}

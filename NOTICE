@@ -1,0 +1,33 @@
+BJR:ME PI
+Copyright (c) 2026 Sillyw0rld
+
+Licensed under the GNU Affero General Public License, version 3 or (at your
+option) any later version, with an additional permission for BeamNG.drive
+(AGPL-3.0, section 7). See LICENSE and LICENSING.md.
+
+This is the Performance Index (PI) and class system of BeamJoy-Revived:
+Motorsport Expansion (BJR:ME) as a mod of its own. The rating formula, its
+calibration, the class curve and the measured data are original work of the
+author. Redistributions and derivative works must keep this notice and the
+copyright notices in the source files (AGPL-3.0, section 7).
+
+Name: forks and modified versions must use a different name than "BJR:ME PI",
+"BeamJoy-Revived: Motorsport Expansion" or "BJR:ME".
+
+Third-party projects:
+  - BeamJoy-Revived, by Captain Nugget, GPL-3.0
+    https://github.com/foodcache3/BeamJoy-Revived
+    This mod contains no BeamJoy-Revived code. When BeamJoy-Revived is
+    running, its vehicle lists show the ratings too.
+  - Kagoni's Tyre Simulation (KTS), by Kagoni, AGPL-3.0
+    https://www.beamng.com/resources/39079/
+    Not included and not needed. The ratings use the tyre types it applies.
+  - BeamMP, https://github.com/BeamMP/BeamMP
+  - BeamNG.drive, by BeamNG GmbH
+  - Automation, by Camshaft Software, https://automationgame.com/
+  - Car mods keep their own authors and licences. This mod reads installed
+    cars to rate them; it includes no car mod content.
+
+Measured data about BeamNG.drive's own vehicles is the author's own work
+where it is original, and remains subject to BeamNG GmbH's terms as far as
+it reproduces BeamNG content.

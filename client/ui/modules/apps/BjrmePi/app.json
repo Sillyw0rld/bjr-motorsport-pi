@@ -1,0 +1,22 @@
+{
+  "domElement": "<bjrme-pi></bjrme-pi>",
+  "name": "BJR:ME PI",
+  "types": [
+    "ui.apps.categories.vehicle_info"
+  ],
+  "description": "Performance Index (PI) and class of your current car",
+  "css": {
+    "left": "20px",
+    "top": "200px",
+    "width": "170px",
+    "height": "64px",
+    "min-width": "120px",
+    "min-height": "48px"
+  },
+  "author": "Sillyw0rld",
+  "version": "0.1.0-beta",
+  "directive": "bjrmePi",
+  "category": "Dashboard",
+  "isAuxiliary": false,
+  "interactive": "no"
+}
