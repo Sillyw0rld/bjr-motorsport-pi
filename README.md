@@ -12,8 +12,9 @@ for anyone who wants car classes without the whole expansion.
 
 ## What you get
 
-- **Vehicle selector:** every configuration shows its class and PI. You can group cars by
-  *Performance Class* and sort them by *PI*. On BeamJoy-Revived servers, its car lists show them too.
+- **Vehicle selector:** every configuration shows its class and PI as a coloured badge, and every
+  car shows the range of its configurations. You can group cars by *Performance Class* and sort them
+  by *PI*. On BeamJoy-Revived servers, its car lists show them too.
 - **UI app "BJR:ME PI"** (add it from the UI apps menu): the class and PI of the car you're driving,
   whether that rating was measured or calculated, and the tuning potential of race parts.
 - **On BeamMP with the server plugin:** everyone sees the same rating for every car, including other
@@ -27,6 +28,11 @@ The vehicle selector grouped by *Performance Class*. Each car shows the class an
 class:
 
 ![Vehicle selector grouped into Class B, A and S](docs/screenshots/selector-classes.jpg)
+
+With the normal grouping, a car whose configurations fall in two classes shows both ends in one
+tag: **E 230 | 475 C** means its slowest configuration is E 230 and its fastest is C 475.
+
+![Vehicle selector with the normal grouping, showing two-class tags](docs/screenshots/selector-types.jpg)
 
 Open a car to see the class and PI of each of its configurations:
 

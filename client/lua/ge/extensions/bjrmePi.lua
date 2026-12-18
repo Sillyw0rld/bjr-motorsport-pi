@@ -9,7 +9,7 @@
 -- Motorsport: Ascension is installed, it already rates every car; this mod
 -- then stays inactive and its API answers from BJR:ME's ratings, so other
 -- mods can always ask bjrmePi. See API.md.
-local M={version='0.1.2-beta'}
+local M={version='0.1.3-beta'}
 local rating=require('ge/extensions/bjrmepi/rating')
 local identity=require('ge/extensions/bjrmepi/ratingIdentity')
 local Net=require('ge/extensions/bjrmepi/net')
@@ -207,6 +207,7 @@ end
 local serverReady,handlers,nextRequest,requestsSent=false,false,0,0
 local serverCopy,sendFull,lastPublish,modelNames={},{},{},{}
 local clock=0
+local nextBadgeInject=0
 local function publish(id,i,e)
     if not serverReady or not Net.available() or not isLocal(id) then return end
     local v=mpVehicle(id)
@@ -327,7 +328,8 @@ local function rangeBadge(list)
     if not lo then return nil end
     if lo.pi==hi.pi then return badge(lo) end
     if lo.class==hi.class then return string.format('%s %d–%d',lo.class,lo.pi,hi.pi) end
-    return string.format('%s %d – %s %d',lo.class,lo.pi,hi.class,hi.pi)
+    -- two classes: one mirrored tag, low class left, high class right (E 230 | 556 B)
+    return string.format('%s %d | %d %s',lo.class,lo.pi,hi.pi,hi.class)
 end
 M.rangeBadge=rangeBadge
 local function badgeTile(tile,items)
@@ -758,6 +760,12 @@ function M.onUpdate(dt)
     if selectorDirty and clock>=1 then
         local ok,err=pcall(M.decorateSelector)
         if not ok then selectorDirty=false;log('W','bjrmePi','Selector decoration: '..tostring(err)) end
+    end
+    -- coloured class badges in the vehicle selector, as in BJR:ME; sent again
+    -- now and then because a UI reload drops the script
+    if clock>=nextBadgeInject then
+        nextBadgeInject=clock+10
+        require('ge/extensions/bjrmepi/selectorBadges').inject()
     end
     showCurrent()
 end

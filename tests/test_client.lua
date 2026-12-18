@@ -39,7 +39,8 @@ local function makeVehicle(id,model)
 end
 getObjectByID=function(id) return vehicles[id] end
 getAllVehicles=function() local out={} for _,v in pairs(vehicles) do out[#out+1]=v end return out end
-be={getPlayerVehicle=function(_,n) return nil end}
+local injected={}
+be={getPlayerVehicle=function(_,n) return nil end,executeJS=function(_,js) injected[#injected+1]=js end}
 local bundles={}
 core_vehicle_manager={getVehicleData=function(id) return bundles[id] end}
 local models={}
@@ -241,7 +242,7 @@ assert(clusterName({lo,hi})==want,'range badge: '..clusterName({lo,hi})..' want 
 assert(clusterName({hi})==string.format('Brand Range  [%s %d]',pair.hi.e.class,pair.hi.e.pi),'one config: its rating')
 assert(clusterName({own})=='Brand Range','an unrated tile never shows the default config rating: '..clusterName({own}))
 assert(clusterName({lo,hi},'Sub')==want:gsub('Range','Sub'),'a sub-model tile gets a badge too')
-assert(Pi.rangeBadge({{class='A',pi=601},{class='S',pi=716}})=='A 601 – S 716','mixed classes')
+assert(Pi.rangeBadge({{class='A',pi=601},{class='S',pi=716}})=='A 601 | 716 S','mixed classes: one mirrored tag')
 local less=Pi.sortWrapper('PI')
 assert(less({name='X  [A 601–642]'},{name='Y  [S 716]'}) and not less({name='Y  [S 716]'},{name='X  [A 601–642]'}),'PI sort reads a range')
 
@@ -272,6 +273,8 @@ for _,s in ipairs(sent) do
 end
 assert(report and report.serverVehicleID and report.model,'the car rating went to the server')
 assert(report.presentation and report.presentation.weightShare==0,'no BJR:ME weight bonus outside BJR:ME')
+-- the selector's rating tags become coloured class badges, ranges included
+assert(#injected>=1 and injected[1]:find('rp%-badge') and injected[1]:find('\\u2013',1,true),'selector badge script sent')
 
 -- 6. BJR:ME mounts later: stand down, restore the selector, answer from BJR:ME
 bjrmeFile=true
