@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2-beta (2026-12-18)
+
+Same ratings as BJR:ME 2.38.0.
+
+- New screenshots, taken with this version.
+
 ## 0.1.1-beta (2026-12-18)
 
 Same ratings as BJR:ME 2.38.0.

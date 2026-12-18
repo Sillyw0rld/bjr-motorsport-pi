@@ -9,7 +9,7 @@
 -- Motorsport: Ascension is installed, it already rates every car; this mod
 -- then stays inactive and its API answers from BJR:ME's ratings, so other
 -- mods can always ask bjrmePi. See API.md.
-local M={version='0.1.1-beta'}
+local M={version='0.1.2-beta'}
 local rating=require('ge/extensions/bjrmepi/rating')
 local identity=require('ge/extensions/bjrmepi/ratingIdentity')
 local Net=require('ge/extensions/bjrmepi/net')
