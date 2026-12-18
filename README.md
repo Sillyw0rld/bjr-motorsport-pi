@@ -23,7 +23,8 @@ for anyone who wants car classes without the whole expansion.
 
 ## Screenshots
 
-The vehicle selector grouped by *Performance Class*:
+The vehicle selector grouped by *Performance Class*. Each car shows the class and PI range of its configurations in that
+class:
 
 ![Vehicle selector grouped into Class B, A and S](docs/screenshots/selector-classes.jpg)
 

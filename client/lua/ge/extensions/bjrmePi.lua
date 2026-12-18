@@ -9,7 +9,7 @@
 -- Motorsport: Ascension is installed, it already rates every car; this mod
 -- then stays inactive and its API answers from BJR:ME's ratings, so other
 -- mods can always ask bjrmePi. See API.md.
-local M={version='0.1.0-beta'}
+local M={version='0.1.1-beta'}
 local rating=require('ge/extensions/bjrmepi/rating')
 local identity=require('ge/extensions/bjrmepi/ratingIdentity')
 local Net=require('ge/extensions/bjrmepi/net')
@@ -270,6 +270,7 @@ end
 local selectorDirty=true
 local decorated,decoratedModels,decoratedBJI={},{},{}
 local originalGetModel,originalDisplayOptions,originalSortFunction,grouping,originalClassGrouping
+local clustering,originalClusterTile
 local function configEntry(model,config)
     local key=seed.baselines and seed.baselines[model..'/'..config]
     if key and entries[key] then return withPotential(entries[key]) end
@@ -313,6 +314,36 @@ local function decorate(model)
     end
     return model
 end
+-- A car tile in the vehicle selector holds the configurations of one group
+-- (one class when grouped by Performance Class). Its badge covers exactly
+-- those: one rating, or the lowest and highest PI. The model's own badge is
+-- its default configuration, which may belong to another class entirely.
+local function rangeBadge(list)
+    local lo,hi
+    for _,e in ipairs(list) do
+        if not lo or e.pi<lo.pi then lo=e end
+        if not hi or e.pi>hi.pi then hi=e end
+    end
+    if not lo then return nil end
+    if lo.pi==hi.pi then return badge(lo) end
+    if lo.class==hi.class then return string.format('%s %d–%d',lo.class,lo.pi,hi.pi) end
+    return string.format('%s %d – %s %d',lo.class,lo.pi,hi.class,hi.pi)
+end
+M.rangeBadge=rangeBadge
+local function badgeTile(tile,items)
+    if type(tile)~='table' or type(tile.name)~='string' or type(items)~='table' then return tile end
+    local list={}
+    for _,c in pairs(items.configsByKey or {}) do
+        if type(c)=='table' and type(c.BjrmePiRating)=='table' and tonumber(c.BjrmePiRating.pi) then list[#list+1]=c.BjrmePiRating end
+    end
+    local b=rangeBadge(list)
+    -- an unrated tile shows no badge, never another tile's rating
+    local rated=tile.name:find('  %[[EDCBASRPX] %d+[^%]]*%]$')
+    if rated then tile.name=tile.name:sub(1,rated-1) end
+    if b then tile.name=tile.name..'  ['..b..']' end
+    return tile
+end
+M.badgeTile=badgeTile
 -- the original BeamJoy keeps its own copied labels
 local function decorateBJI(list)
     for _,model in pairs(list or {}) do
@@ -353,6 +384,8 @@ local function unhookSelector()
     end
     originalDisplayOptions=nil
     if grouping then grouping.groupModeFunctions['Performance Class']=originalClassGrouping;grouping=nil end
+    if clustering and clustering.createTileFromClusteredItems==M.clusterTileWrapper then clustering.createTileFromClusteredItems=originalClusterTile end
+    clustering,originalClusterTile=nil,nil
     if originalSortFunction then
         local sorting=require('/lua/ge/extensions/ui/vehicleSelector/tileSorting')
         if sorting.getSortFunction==M.sortWrapper then sorting.getSortFunction=originalSortFunction end
@@ -400,6 +433,14 @@ function M.decorateSelector()
             for n,class in ipairs(rating.classes) do if c==class then return 'Class '..class,n end end
             return c or 'Unrated',99
         end
+        -- car tiles (clusters) are built here since BeamNG 0.41; optional
+        local ok,module=pcall(require,'/lua/ge/extensions/ui/vehicleSelector/tileClustering')
+        if ok and type(module)=='table' and type(module.createTileFromClusteredItems)=='function' then
+            clustering=module
+            originalClusterTile=clustering.createTileFromClusteredItems
+            M.clusterTileWrapper=function(items,group,mode) return badgeTile(originalClusterTile(items,group,mode),items) end
+            clustering.createTileFromClusteredItems=M.clusterTileWrapper
+        end
         local sorting=require('/lua/ge/extensions/ui/vehicleSelector/tileSorting')
         originalSortFunction=sorting.getSortFunction
         M.sortWrapper=function(sortMode)
@@ -407,8 +448,9 @@ function M.decorateSelector()
             return function(a,b)
                 local ea=a.model_key and a.config_key and configEntry(a.model_key,a.config_key)
                 local eb=b.model_key and b.config_key and configEntry(b.model_key,b.config_key)
-                local pa=(ea and ea.pi) or tonumber((a.name or ''):match('%[[A-Z] (%d+)%]')) or 1000
-                local pb=(eb and eb.pi) or tonumber((b.name or ''):match('%[[A-Z] (%d+)%]')) or 1000
+                -- car tiles sort by the lowest PI in their badge ("A 601–671")
+                local pa=(ea and ea.pi) or tonumber((a.name or ''):match('%[[A-Z] (%d+)')) or 1000
+                local pb=(eb and eb.pi) or tonumber((b.name or ''):match('%[[A-Z] (%d+)')) or 1000
                 if pa==pb then return (a.name or '')<(b.name or '') end
                 return pa<pb
             end

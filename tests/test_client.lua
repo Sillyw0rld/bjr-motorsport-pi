@@ -49,6 +49,12 @@ core_vehicles={getModel=originalGetModel,getConfig=function() return {Drivetrain
 package.loaded['jbeam/loader']={loadJbeam=function(id) return {vdata=bundles[id].vdata} end,
     loadJbeamOnlyConfig=function() return nil end}
 package.loaded['/lua/ge/extensions/ui/vehicleSelector/tileGrouping']={groupModeFunctions={}}
+-- BeamNG 0.41 builds a car tile's name from the (decorated) model Name
+local originalClusterTile=function(items)
+    local _,c=next(items.configsByKey)
+    return {name='Brand '..(items.subCluster or core_vehicles.getModel(c.model_key).model.Name)}
+end
+package.loaded['/lua/ge/extensions/ui/vehicleSelector/tileClustering']={createTileFromClusteredItems=originalClusterTile}
 package.loaded['/lua/ge/extensions/ui/vehicleSelector/tileSorting']={getSortFunction=function() return function() return false end end}
 
 -- one factory trim of a made-up BeamNG car as the seed stores trims: the
@@ -199,6 +205,45 @@ assert(tile.Name:find('%['..seed.entries[entryKey].class..' '..seed.entries[entr
 assert(shown.model.Name:find('%[[A-Z] %d+%]'),'model badge')
 local options=ui_vehicleSelector_general.getDisplayDataOptions()
 assert(options[1].options[1].value=='Performance Class' and options[2].options[1].value=='PI','group and sort choices')
+-- a car tile shows the class and PI range of its own configs, not the model's default
+local clustering=package.loaded['/lua/ge/extensions/ui/vehicleSelector/tileClustering']
+assert(clustering.createTileFromClusteredItems==Pi.clusterTileWrapper,'tile builder hooked')
+local pair
+do
+    local byModel={}
+    for key,ek in pairs(seed.baselines) do
+        local m,c=key:match('^([^/]+)/(.+)$')
+        local e=seed.entries[ek]
+        if m~=model and e then
+            byModel[m]=byModel[m] or {}
+            for _,o in ipairs(byModel[m]) do
+                if o.e.pi<e.pi and o.e.class==e.class then pair={model=m,lo=o,hi={config=c,e=e}} end
+                if o.e.pi>e.pi and o.e.class==e.class then pair={model=m,lo={config=c,e=e},hi=o} end
+            end
+            byModel[m][#byModel[m]+1]={config=c,e=e}
+        end
+        if pair then break end
+    end
+end
+assert(pair,'the seed has a car with two configs in one class')
+local lo={key=pair.lo.config,model_key=pair.model,Configuration='Lo'}
+local hi={key=pair.hi.config,model_key=pair.model,Configuration='Hi'}
+local own={key='my_build',model_key=pair.model,Configuration='Mine'}
+models[pair.model]={model={key=pair.model,Name='Range',default_pc=pair.lo.config},configs={[lo.key]=lo,[hi.key]=hi,my_build=own}}
+core_vehicles.getModel(pair.model)
+local function clusterName(list,sub)
+    local items={configsByKey={},count=#list,subCluster=sub}
+    for _,c in ipairs(list) do items.configsByKey[c.key]=c end
+    return clustering.createTileFromClusteredItems(items,{key='g'},'model').name
+end
+local want=string.format('Brand Range  [%s %d–%d]',pair.lo.e.class,pair.lo.e.pi,pair.hi.e.pi)
+assert(clusterName({lo,hi})==want,'range badge: '..clusterName({lo,hi})..' want '..want)
+assert(clusterName({hi})==string.format('Brand Range  [%s %d]',pair.hi.e.class,pair.hi.e.pi),'one config: its rating')
+assert(clusterName({own})=='Brand Range','an unrated tile never shows the default config rating: '..clusterName({own}))
+assert(clusterName({lo,hi},'Sub')==want:gsub('Range','Sub'),'a sub-model tile gets a badge too')
+assert(Pi.rangeBadge({{class='A',pi=601},{class='S',pi=716}})=='A 601 – S 716','mixed classes')
+local less=Pi.sortWrapper('PI')
+assert(less({name='X  [A 601–642]'},{name='Y  [S 716]'}) and not less({name='Y  [S 716]'},{name='X  [A 601–642]'}),'PI sort reads a range')
 
 -- 5. BeamMP: ask the server, accept its store, report the car once
 local sent={}
@@ -233,6 +278,7 @@ bjrmeFile=true
 for _=1,5 do Pi.onUpdate(0.5) end
 assert(Pi.mode()=='bjrme','BJR:ME detected after it mounted')
 assert(core_vehicles.getModel==originalGetModel,'selector hook removed')
+assert(clustering.createTileFromClusteredItems==originalClusterTile,'tile builder restored')
 assert(not tile.Name:find('%['),'tile labels restored: '..tile.Name)
 local before=#queued
 local v,status=Pi.getVehicle(12)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1-beta (2026-12-18)
+
+Same ratings as BJR:ME 2.38.0.
+
+- Changed: documentation; the mod (vehicle selector, UI app, sharing ratings); tests and build tools.
+- Vehicle selector: each car now shows the class and PI range of its own configurations in that group (for example A 601–671 under Class A), instead of the rating of its default configuration. Cars split into sub-models, like the Cherrier Ardente, now show a badge too.
+
 ## 0.1.0-beta
 
 First public beta: the BJR:ME Performance Index and classes as a mod of their own.

@@ -14,7 +14,7 @@
     "min-height": "48px"
   },
   "author": "Sillyw0rld",
-  "version": "0.1.0-beta",
+  "version": "0.1.1-beta",
   "directive": "bjrmePi",
   "category": "Dashboard",
   "isAuxiliary": false,
