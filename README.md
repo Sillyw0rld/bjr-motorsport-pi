@@ -138,6 +138,28 @@ python3 tests/run.py       # all tests
 python3 tools/build.py     # builds dist/bjrmePi.zip and dist/bjrmePi-server.zip
 ```
 
+## How it came together
+
+This rating system was built for
+[BeamJoy-Revived: Motorsport Expansion (BJR:ME)](https://github.com/Sillyw0rld/bjr-motorsport-expansion-public),
+and it's still part of it. BJR:ME uses it for race classes, PI limits and the upgrade shop, which shows
+what each part does to your PI. This mod is the same rating, taken straight from BJR:ME: each release
+says which BJR:ME version its ratings match, and every car I measure for BJR:ME ends up here too.
+
+I started it in October 2026 as a simple formula for the cars on my BeamMP server. Over the next two
+months it grew into what it is now: an in-game test procedure, a formula checked against the measured
+cars, and a Forza-style class curve.
+
+- **Your own Automation cars** are rated by the formula. I check it [blind](METHODOLOGY.md): on cars
+  it wasn't fitted to, it lands on average about a quarter of a class from the measured rating.
+- **BeamNG's own cars** are harder for a formula, so I measure them directly: 97 factory configurations
+  tested in game, and downforce and drag measured for 1,013 configurations. The rest are calculated
+  with the help of those measurements.
+- The formula was reworked several times, whenever the blind checks showed it was off.
+
+It's still a beta: every new batch of measured cars makes it more accurate. And BJR:ME isn't the only
+place it's headed, but more on that later.
+
 ## Credits and licence
 
 By Sillyw0rld, from BeamJoy-Revived: Motorsport Expansion. Thanks to Captain Nugget for
