@@ -4,7 +4,7 @@ A **Performance Index (PI)** from 100 to 999 and a **class** from E to X for eve
 BeamNG.drive: your Automation exports and BeamNG's own cars, stock or upgraded. It works in single
 player and on BeamMP servers.
 
-This is the rating system from **BeamJoy-Revived: Motorsport Expansion (BJR:ME)** as a mod of its own,
+This is the rating system from **[BeamJoy-Revived: Motorsport Expansion (BJR:ME)](https://github.com/Sillyw0rld/bjr-motorsport-expansion-public)** as a mod of its own,
 for anyone who wants car classes without the whole expansion.
 
 > **Beta, still work in progress.** Ratings will keep changing as more cars are measured. If a rating
