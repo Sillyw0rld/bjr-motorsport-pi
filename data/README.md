@@ -4,6 +4,22 @@ These are the in-game measurements behind the ratings. They are produced from th
 each time a version is built, so they always match the ratings the mod ships. The test tools that
 produced them aren't published.
 
+## all-ratings.csv
+
+Every car the mod has a rating for, whether it was measured or calculated: Automation cars and BeamNG
+factory configurations. This is the same list the mod uses, so a car's class and PI here are what you
+see in game for the stock car.
+
+| Column | Meaning |
+|---|---|
+| `model`, `config` | the car's model and configuration (for Automation cars, the export's config code) |
+| `kind` | `automation` or `beamng` |
+| `class`, `pi` | the class and PI the mod shows for the stock car |
+| `pi_speed`, `pi_technical` | the two halves of the rating: straight-line speed, and braking and cornering |
+| `rating` | `measured` (tested in game), `calculated` (worked out by the formula from the car's data) or `estimated` (a rough rating for a car that couldn't be tested properly because of a fault, see the note) |
+| `based_on` | for calculated cars: the measured configuration of the same model the calculation was lined up with. Empty when no configuration of that model was measured |
+| `note` | anything special about the car, for example a test that went wrong |
+
 ## measured-ratings.csv
 
 Every car that has a measured rating: 58 Automation cars and 97 BeamNG factory configurations.

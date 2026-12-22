@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (c) 2026 Sillyw0rld
-"""Build BJR:ME PI's two packages into dist/ (or --out).
+"""Build BJR:ME PI's three packages into dist/ (or --out).
 
   bjrmePi.zip         the mod: BeamNG.drive mods folder (single player), or a
                       BeamMP server's Resources/Client folder
   bjrmePi-server.zip  BeamMP server plugin: unzip into Resources/Server
                       (creates Resources/Server/BJRMEPI)
+  bjrme-plugin.zip    both of the above in one Resources folder, for the
+                      BeamJoy-Revived plugin installer (or unzip it into the
+                      server's main folder): Resources/Client/bjrmePi.zip and
+                      Resources/Server/BJRMEPI/
 
 The archives are reproducible: sorted entries and fixed timestamps.
 """
@@ -30,7 +34,7 @@ def write(zip_path, entries):
             info = zipfile.ZipInfo(name, STAMP)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            z.writestr(info, path.read_bytes())
+            z.writestr(info, path if isinstance(path, bytes) else path.read_bytes())
     return hashlib.sha256(zip_path.read_bytes()).hexdigest()
 
 
@@ -52,6 +56,15 @@ def main():
     for name, entries in (('bjrmePi.zip', c), ('bjrmePi-server.zip', s)):
         digest = write(a.out / name, entries)
         print(f'{a.out / name}: {len(entries)} files, sha256 {digest}')
+    # BeamJoy-Revived's plugin installer unpacks a Resources folder into the
+    # server: the client mod stays zipped in Client, the plugin goes in Server.
+    # Nothing outside Resources: a top-level LICENSE or README would land in
+    # the server's main folder and overwrite BeamMP's own. The licence files
+    # are inside both parts.
+    plugin = [('Resources/Client/bjrmePi.zip', (a.out / 'bjrmePi.zip').read_bytes())]
+    plugin += [('Resources/Server/' + n, p) for n, p in s]
+    digest = write(a.out / 'bjrme-plugin.zip', plugin)
+    print(f'{a.out / "bjrme-plugin.zip"}: {len(plugin)} files, sha256 {digest}')
 
 
 if __name__ == '__main__':

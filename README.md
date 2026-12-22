@@ -71,6 +71,10 @@ Download the files from the Releases page. Don't unzip the client mod.
    `Resources/Server/BJRMEPI/main.lua`.
 3. Restart the server.
 
+**Installing with BeamJoy-Revived's plugin page:** use `bjrme-plugin.zip` instead. It holds both parts
+inside a `Resources` folder (`Resources/Client/bjrmePi.zip` and `Resources/Server/BJRMEPI/`), so the
+installer puts each one in the right place. Restart the server afterwards.
+
 Without the server plugin, players still see ratings for their own cars and in the vehicle selector,
 but not for other players' cars. The server keeps the ratings it has collected in
 `Resources/Server/BJRMEPI/ratings.json`, so they're still there after a restart.
@@ -93,8 +97,9 @@ it.
 The UI app tells you which kind of rating your car has. Some cars carry a note, for example when a car
 spun on the cornering test and had to be rated by the formula.
 
-How the formula was built and tested is in [METHODOLOGY.md](METHODOLOGY.md). The measured results are in
-the [data](data/README.md) folder. My test tools aren't published, but the data they produced is.
+How the formula was built and tested is in [METHODOLOGY.md](METHODOLOGY.md). The measured results, and a
+list of every car's class and PI, are in the [data](data/README.md) folder. My test tools aren't
+published, but the data they produced is.
 
 ## What changes PI, and what doesn't
 
@@ -135,7 +140,7 @@ You need Python 3 and LuaJIT.
 
 ```
 python3 tests/run.py       # all tests
-python3 tools/build.py     # builds dist/bjrmePi.zip and dist/bjrmePi-server.zip
+python3 tools/build.py     # builds dist/bjrmePi.zip, dist/bjrmePi-server.zip and dist/bjrme-plugin.zip
 ```
 
 ## How it came together
